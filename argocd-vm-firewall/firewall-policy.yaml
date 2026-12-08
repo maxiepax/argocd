@@ -1,0 +1,20 @@
+apiVersion: crd.nsx.vmware.com/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: firewall-web-block-vpc
+  namespace: kim-prod-x4tqc
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  appliedTo:
+    - vmSelector:
+        matchLabels:
+          firewall-demo: web
+  rules:
+    - name: deny-direct-vpc-ingress
+      direction: In
+      action: Drop
+      sources:
+        - ipBlocks:
+            - cidr: 172.30.0.0/16
+            - cidr: 172.31.0.32/27

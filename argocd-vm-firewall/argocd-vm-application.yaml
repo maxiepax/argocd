@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argocd-vm-firewall
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/maxiepax/argocd
+    targetRevision: HEAD
+    path: argocd-vm-firewall
+    directory:
+      exclude: '{argocd-vm-application.yaml}'
+  destination:
+    name: kim-prod-x4tqc
+    namespace: kim-prod-x4tqc
